@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_legacy_3",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancements.altbingo.equal_duel.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.equal_duel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kill_iron_armored_zombie": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

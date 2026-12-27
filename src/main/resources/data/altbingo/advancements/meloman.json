@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_collector_5",
+  "display": {
+    "icon": {
+      "item": "minecraft:music_disc_13"
+    },
+    "title": {
+      "translate": "advancements.altbingo.meloman.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.meloman.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "pick_up_skeleton_dropped_disc": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

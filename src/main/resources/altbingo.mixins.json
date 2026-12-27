@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "com.zou.altbingo.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "EntityPersistentDataMixin",
+    "PlayerAdvancementsMixin",
+    "BlockItemMixin",
+    "ItemEntityMixin",
+    "TamableAnimalMixin",
+    "ThrownPotionMixin",
+    "WardenMixin",
+    "GameEventDispatcherMixin",
+    "ServerPlayerMixin",
+    "LivingEntityMixin",
+    "ServerLevelMixin",
+    "SmithingMenuMixin",
+    "ItemCombinerMenuAccessor"
+  ],
+  "client": [
+    "ScreenAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

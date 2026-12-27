@@ -1,0 +1,69 @@
+{
+  "parent": "altbingo:line_collector_5",
+  "display": {
+    "icon": {
+      "item": "minecraft:axolotl_bucket"
+    },
+    "title": {
+      "translate": "advancements.altbingo.aquarium.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.aquarium.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "axolotl_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [ "minecraft:axolotl_bucket" ]
+          }
+        ]
+      }
+    },
+    "cod_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [ "minecraft:cod_bucket" ]
+          }
+        ]
+      }
+    },
+    "pufferfish_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [ "minecraft:pufferfish_bucket" ]
+          }
+        ]
+      }
+    },
+    "salmon_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [ "minecraft:salmon_bucket" ]
+          }
+        ]
+      }
+    },
+    "tropical_fish_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [ "minecraft:tropical_fish_bucket" ]
+          }
+        ]
+      }
+    }
+  }
+}

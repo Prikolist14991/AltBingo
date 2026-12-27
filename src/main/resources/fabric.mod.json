@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "altbingo",
+	"version": "${version}",
+	"name": "AltBingo",
+	"description": "A bingo mod for Minecraft",
+	"authors": [
+		"Zourgb"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zou.altbingo.AltBingo"
+		],
+		"client": [
+			"com.zou.altbingo.client.AltBingoClient"
+		]
+	},
+	"mixins": [
+		"altbingo.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.10",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}

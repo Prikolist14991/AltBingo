@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_collector_5",
+  "display": {
+    "icon": {
+      "item": "minecraft:honey_block"
+    },
+    "title": {
+      "translate": "advancements.altbingo.i_love_honey.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.i_love_honey.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "collect_honey_products": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
