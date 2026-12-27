@@ -1,0 +1,291 @@
+package com.zou.altbingo.data;
+
+import com.zou.altbingo.bingo.BingoBoard;
+import com.zou.altbingo.bingo.BingoCard;
+import com.zou.altbingo.bingo.BingoCardType;
+import com.zou.altbingo.bingo.BingoGenerator;
+import com.zou.altbingo.bingo.BingoProgression;
+import com.zou.altbingo.bingo.theme.BingoTheme;
+import com.zou.altbingo.rewards.RewardConfig;
+import com.zou.altbingo.rewards.RewardPool;
+import com.zou.altbingo.worldgen.BingoWorldConfig;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+public final class BingoSavedData extends SavedData {
+    private static final String TAG_INITIALIZED = "initialized";
+    private static final String TAG_CONFIG = "config";
+    private static final String TAG_BOARD = "board";
+    private static final String TAG_THEME = "theme";
+    private static final String TAG_PLAYED_THEMES = "playedThemes";
+    private static final String TAG_BOARDS_COMPLETED = "boardsCompleted";
+    private static final String TAG_GAME_COMPLETE = "gameComplete";
+    private static final String TAG_SMALL_REWARDS = "smallRewards";
+    private static final String TAG_REMAINING_REWARDS = "remainingRewards";
+    private static final String TAG_LINE_REWARDS = "lineRewards";
+
+    private boolean initialized;
+    private BingoWorldConfig config = new BingoWorldConfig();
+    private BingoBoard board;
+    private String themeId = "";
+    private final List<String> playedThemes = new ArrayList<>();
+    private int boardsCompleted;
+    private boolean gameComplete;
+    private List<ResourceLocation> smallRewards = new ArrayList<>();
+    private List<ResourceLocation> lineRewards = new ArrayList<>();
+    private RewardPool rewardPool = new RewardPool(List.of());
+
+    private BingoSavedData() {
+    }
+
+    public static BingoSavedData get(ServerPlayer player) {
+        ServerLevel overworld = player.getServer().overworld();
+        UUID playerId = player.getUUID();
+        String dataKey = "altbingo_" + playerId;
+        return overworld.getDataStorage().computeIfAbsent(
+                BingoSavedData::load,
+                BingoSavedData::new,
+                dataKey
+        );
+    }
+
+    public boolean isInitialized() {
+        return this.initialized;
+    }
+
+    public BingoWorldConfig config() {
+        return this.config;
+    }
+
+    public BingoBoard board() {
+        return this.board;
+    }
+
+    public String themeId() {
+        return this.themeId;
+    }
+
+    public List<String> playedThemes() {
+        return List.copyOf(this.playedThemes);
+    }
+
+    public int boardsCompleted() {
+        return this.boardsCompleted;
+    }
+
+    public boolean isGameComplete() {
+        return this.gameComplete;
+    }
+
+    public boolean isAwaitingTheme() {
+        return this.initialized && !this.gameComplete && this.board == null
+                && this.boardsCompleted < this.config.bingoCount();
+    }
+
+    public boolean hasPlayedTheme(String theme) {
+        return this.playedThemes.contains(theme);
+    }
+
+    public void initialize(BingoWorldConfig config, RewardConfig rewards) {
+        this.config = new BingoWorldConfig(config.boardSize(), config.bingoCount(), config.rewardFile());
+        this.smallRewards = new ArrayList<>(rewards.smallRewards());
+        this.lineRewards = new ArrayList<>(rewards.lineRewards());
+        this.rewardPool = new RewardPool(this.smallRewards);
+        this.initialized = true;
+        this.setDirty();
+    }
+
+    public void startBoard(BingoTheme theme, ServerLevel level) {
+        if (!isAwaitingTheme()) {
+            throw new IllegalStateException("Player is not waiting to choose a bingo theme");
+        }
+        BingoBoard newBoard = BingoGenerator.generate(theme, this.config.boardSize(), level.random, (type, target) -> switch (type) {
+            case MOB_KILL, ITEM, ADVANCEMENT -> isValidTarget(level, type, target);
+        });
+        this.themeId = theme.id();
+        this.playedThemes.add(theme.id());
+        this.board = newBoard;
+        this.rewardPool = new RewardPool(this.smallRewards);
+        this.setDirty();
+    }
+
+    public boolean repairDuplicateCards(ServerLevel level) {
+        if (this.board == null) {
+            return false;
+        }
+        BingoTheme theme = BingoTheme.byId(this.themeId);
+        if (theme == null) {
+            throw new IllegalStateException("Saved bingo board references unknown theme: " + this.themeId);
+        }
+
+        Map<BingoCardType, Set<ResourceLocation>> seenTargets = new EnumMap<>(BingoCardType.class);
+        Map<BingoCardType, List<Integer>> replacementIndices = new EnumMap<>(BingoCardType.class);
+        for (BingoCardType type : BingoCardType.values()) {
+            seenTargets.put(type, new HashSet<>());
+            replacementIndices.put(type, new ArrayList<>());
+        }
+        for (int i = 0; i < this.board.cards().size(); i++) {
+            BingoCard card = this.board.cards().get(i);
+            if (!isValidTarget(level, card.type(), card.target())
+                    || !seenTargets.get(card.type()).add(card.target())) {
+                replacementIndices.get(card.type()).add(i);
+            }
+        }
+
+        boolean repaired = false;
+        for (BingoCardType type : BingoCardType.values()) {
+            List<Integer> indices = replacementIndices.get(type);
+            if (indices.isEmpty()) {
+                continue;
+            }
+            Set<ResourceLocation> used = seenTargets.get(type);
+            List<ResourceLocation> replacements = theme.pickTargets(type, indices.size(), level.random,
+                    target -> isValidTarget(level, type, target), used);
+            for (int i = 0; i < indices.size(); i++) {
+                int cardIndex = indices.get(i);
+                BingoCard previous = this.board.cards().get(cardIndex);
+                this.board.replaceCard(cardIndex, new BingoCard(type, replacements.get(i),
+                        previous.isCompleted(), previous.isAutoCompleted()));
+                used.add(replacements.get(i));
+                repaired = true;
+            }
+        }
+        if (repaired) {
+            this.setDirty();
+        }
+        return repaired;
+    }
+
+    public ResourceLocation takeSmallReward(net.minecraft.util.RandomSource random) {
+        ResourceLocation reward = this.rewardPool.takeRandom(random);
+        this.setDirty();
+        return reward;
+    }
+
+    public ResourceLocation randomLineReward(net.minecraft.util.RandomSource random) {
+        if (this.lineRewards.isEmpty()) {
+            return null;
+        }
+        return this.lineRewards.get(random.nextInt(this.lineRewards.size()));
+    }
+
+    public void finishBoard() {
+        if (this.board == null || !this.board.isFullyComplete()) {
+            throw new IllegalStateException("Cannot finish an incomplete bingo board");
+        }
+        this.boardsCompleted++;
+        if (this.boardsCompleted >= this.config.bingoCount()) {
+            this.gameComplete = true;
+        } else {
+            this.board = null;
+            this.themeId = "";
+        }
+        this.setDirty();
+    }
+
+    public CompoundTag toSyncTag() {
+        return save(new CompoundTag());
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag) {
+        tag.putBoolean(TAG_INITIALIZED, this.initialized);
+        tag.put(TAG_CONFIG, this.config.toTag());
+        if (this.board != null) {
+            tag.put(TAG_BOARD, this.board.toTag());
+        }
+        tag.putString(TAG_THEME, this.themeId);
+        tag.put(TAG_PLAYED_THEMES, toStringList(this.playedThemes));
+        tag.putInt(TAG_BOARDS_COMPLETED, this.boardsCompleted);
+        tag.putBoolean(TAG_GAME_COMPLETE, this.gameComplete);
+        tag.put(TAG_SMALL_REWARDS, toResourceList(this.smallRewards));
+        tag.put(TAG_REMAINING_REWARDS, toResourceList(this.rewardPool.remaining()));
+        tag.put(TAG_LINE_REWARDS, toResourceList(this.lineRewards));
+        return tag;
+    }
+
+    public static BingoSavedData load(CompoundTag tag) {
+        BingoSavedData data = new BingoSavedData();
+        data.initialized = tag.getBoolean(TAG_INITIALIZED);
+        if (tag.contains(TAG_CONFIG, Tag.TAG_COMPOUND)) {
+            data.config = BingoWorldConfig.fromTag(tag.getCompound(TAG_CONFIG));
+        }
+        if (tag.contains(TAG_BOARD, Tag.TAG_COMPOUND)) {
+            data.board = BingoBoard.fromTag(tag.getCompound(TAG_BOARD));
+        }
+        data.themeId = tag.getString(TAG_THEME);
+        data.playedThemes.addAll(readStringList(tag.getList(TAG_PLAYED_THEMES, Tag.TAG_STRING)));
+        data.boardsCompleted = Math.max(0, tag.getInt(TAG_BOARDS_COMPLETED));
+        data.gameComplete = tag.getBoolean(TAG_GAME_COMPLETE);
+        data.smallRewards = readResourceList(tag.getList(TAG_SMALL_REWARDS, Tag.TAG_STRING));
+        data.rewardPool = RewardPool.fromRemaining(
+                readResourceList(tag.getList(TAG_REMAINING_REWARDS, Tag.TAG_STRING)));
+        data.lineRewards = readResourceList(tag.getList(TAG_LINE_REWARDS, Tag.TAG_STRING));
+        return data;
+    }
+
+    private boolean isValidTarget(ServerLevel level, BingoCardType type, ResourceLocation target) {
+        boolean exists = switch (type) {
+            case MOB_KILL -> {
+                Registry<EntityType<?>> entityTypes = level.registryAccess().registryOrThrow(Registries.ENTITY_TYPE);
+                yield entityTypes.containsKey(target);
+            }
+            case ITEM -> {
+                Registry<Item> items = level.registryAccess().registryOrThrow(Registries.ITEM);
+                yield items.containsKey(target) && items.get(target) != Items.AIR;
+            }
+            case ADVANCEMENT -> level.getServer().getAdvancements().getAdvancement(target) != null;
+        };
+        return exists && BingoProgression.isTargetAvailable(type, target, this.config, this.boardsCompleted);
+    }
+
+    private static ListTag toStringList(List<String> values) {
+        ListTag result = new ListTag();
+        values.forEach(value -> result.add(StringTag.valueOf(value)));
+        return result;
+    }
+
+    private static ListTag toResourceList(List<ResourceLocation> values) {
+        ListTag result = new ListTag();
+        values.forEach(value -> result.add(StringTag.valueOf(value.toString())));
+        return result;
+    }
+
+    private static List<String> readStringList(ListTag values) {
+        List<String> result = new ArrayList<>(values.size());
+        for (int i = 0; i < values.size(); i++) {
+            result.add(values.getString(i));
+        }
+        return result;
+    }
+
+    private static List<ResourceLocation> readResourceList(ListTag values) {
+        List<ResourceLocation> result = new ArrayList<>(values.size());
+        for (int i = 0; i < values.size(); i++) {
+            ResourceLocation id = ResourceLocation.tryParse(values.getString(i));
+            if (id != null) {
+                result.add(id);
+            }
+        }
+        return result;
+    }
+}

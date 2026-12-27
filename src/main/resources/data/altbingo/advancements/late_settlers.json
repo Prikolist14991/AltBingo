@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_explorer_4",
+  "display": {
+    "icon": {
+      "item": "minecraft:mooshroom_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.altbingo.late_settlers.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.late_settlers.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bring_mooshroom_to_village": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_legacy_3",
+  "display": {
+    "icon": {
+      "item": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "advancements.altbingo.wth_u_doing.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.wth_u_doing.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "respawn_dragon_and_summon_wither": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

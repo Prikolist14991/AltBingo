@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:collector_showcase",
+  "display": {
+    "icon": {
+      "item": "minecraft:slime_block"
+    },
+    "title": {
+      "translate": "advancements.altbingo.line_tech.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.line_tech.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "world_loaded": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

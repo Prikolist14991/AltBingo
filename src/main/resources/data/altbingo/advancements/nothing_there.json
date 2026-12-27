@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_tech_9",
+  "display": {
+    "icon": {
+      "item": "minecraft:barrier"
+    },
+    "title": {
+      "translate": "advancements.altbingo.nothing_there.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.nothing_there.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reach_y_minus_84": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
