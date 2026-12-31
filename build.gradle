@@ -20,6 +20,12 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	// Отключаем автоматическую генерацию refmap - используем статический
+	mixin {
+		useLegacyMixinAp = true
+		defaultRefmapName = "altbingo-refmap.json"
+	}
 }
 
 dependencies {
@@ -55,13 +61,49 @@ java {
 	targetCompatibility = JavaVersion.VERSION_21
 }
 
+// Task to merge client refmap into main refmap before jar
+task mergeRefmaps {
+	// Не кэшируем этот task из-за конфигурационного кэша Gradle
+	outputs.upToDateWhen { false }
+	
+	doLast {
+		def mainRefmap = new File(buildDir, "classes/java/main/altbingo-refmap.json")
+		def clientRefmap = new File(buildDir, "classes/java/client/client-altbingo-refmap.json")
+		
+		if (mainRefmap.exists() && clientRefmap.exists()) {
+			def mainJson = new groovy.json.JsonSlurper().parseText(mainRefmap.text)
+			def clientJson = new groovy.json.JsonSlurper().parseText(clientRefmap.text)
+			
+			// Merge mappings
+			if (clientJson.mappings) {
+				mainJson.mappings.putAll(clientJson.mappings)
+			}
+			
+			// Merge data
+			if (clientJson.data && clientJson.data."named:intermediary") {
+				if (!mainJson.data) mainJson.data = [:]
+				if (!mainJson.data."named:intermediary") mainJson.data."named:intermediary" = [:]
+				mainJson.data."named:intermediary".putAll(clientJson.data."named:intermediary")
+			}
+			
+			// Write merged refmap
+			mainRefmap.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mainJson))
+			logger.lifecycle("Merged client refmap into main refmap")
+		}
+	}
+}
+
 jar {
+	dependsOn mergeRefmaps
+	
 	def projectName = project.name
 	inputs.property "projectName", projectName
 
 	from("LICENSE") {
-		rename { "${it}_$projectName"}
+		rename { "${it}_${projectName}"}
 	}
+	
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 // configure the maven publication
