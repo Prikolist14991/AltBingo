@@ -3,7 +3,7 @@ package com.zou.altbingo.events;
 import com.zou.altbingo.data.PersistentEntityData;
 
 import com.zou.altbingo.AltBingo;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -16,7 +16,7 @@ import java.util.UUID;
 public final class ReflectedArrowAdvancementHandler {
     private static final String REFLECTED_BY_TAG = "altbingo_reflected_by";
     private static final ResourceLocation ADVANCEMENT_ID =
-            new ResourceLocation(AltBingo.MOD_ID, "dnt_shoot");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "dnt_shoot");
     private static final String CRITERION = "reflected_arrow_kill";
 
     private ReflectedArrowAdvancementHandler() {
@@ -45,7 +45,7 @@ public final class ReflectedArrowAdvancementHandler {
             return;
         }
 
-        Advancement advancement = reflector.getServer().getAdvancements().getAdvancement(ADVANCEMENT_ID);
+        AdvancementHolder advancement = reflector.getServer().getAdvancements().get(ADVANCEMENT_ID);
         if (advancement == null) {
             AltBingo.LOGGER.error("[AltBingo] advancement {} is missing", ADVANCEMENT_ID);
             return;

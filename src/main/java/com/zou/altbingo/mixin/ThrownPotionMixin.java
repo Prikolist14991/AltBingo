@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ThrownPotion.class)
 public abstract class ThrownPotionMixin {
-    @Inject(method = "onHit", at = @At("TAIL"))
+    @Inject(method = "onHit", at = @At("HEAD"))
     private void altbingo$onPotionImpact(HitResult hit, CallbackInfo ci) {
         WaterPotionExtinguishAdvancementHandler.onPotionImpact((ThrownPotion) (Object) this, hit);
     }

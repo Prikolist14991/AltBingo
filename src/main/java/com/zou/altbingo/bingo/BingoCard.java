@@ -1,6 +1,7 @@
 package com.zou.altbingo.bingo;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -48,14 +49,14 @@ public final class BingoCard {
     }
 
     public Component displayName() {
-        String key = switch (this.type) {
-            case MOB_KILL -> "entity." + this.target.getNamespace() + "." + this.target.getPath();
-            case ITEM -> "item." + this.target.getNamespace() + "." + this.target.getPath();
-            case ADVANCEMENT -> this.target.getNamespace().equals("minecraft")
+        return switch (this.type) {
+            case ITEM -> BuiltInRegistries.ITEM.get(this.target).getDescription();
+            case MOB_KILL -> Component.translatable(
+                    "entity." + this.target.getNamespace() + "." + this.target.getPath());
+            case ADVANCEMENT -> Component.translatable(this.target.getNamespace().equals("minecraft")
                     ? "advancements." + this.target.getPath().replace('/', '.') + ".title"
-                    : "advancement." + this.target.getNamespace() + "." + this.target.getPath();
+                    : "advancement." + this.target.getNamespace() + "." + this.target.getPath());
         };
-        return Component.translatable(key);
     }
 
     public CompoundTag toTag() {
@@ -71,7 +72,7 @@ public final class BingoCard {
         BingoCardType type = BingoCardType.byName(tag.getString(TAG_TYPE));
         ResourceLocation target = ResourceLocation.tryParse(tag.getString(TAG_TARGET));
         if (target == null) {
-            target = new ResourceLocation("minecraft", "air");
+            target = ResourceLocation.fromNamespaceAndPath("minecraft", "air");
         }
         return new BingoCard(type, target, tag.getBoolean(TAG_COMPLETED), tag.getBoolean(TAG_AUTO));
     }

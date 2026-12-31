@@ -86,7 +86,7 @@ public final class BingoProgression {
 
     private static Set<ResourceLocation> targets(String... paths) {
         return java.util.Arrays.stream(paths)
-                .map(ResourceLocation::new)
+                .map(ResourceLocation::parse)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet());
     }
 }

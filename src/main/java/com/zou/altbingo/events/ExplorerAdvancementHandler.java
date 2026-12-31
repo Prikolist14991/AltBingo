@@ -3,7 +3,7 @@ package com.zou.altbingo.events;
 import com.zou.altbingo.data.PersistentEntityData;
 
 import com.zou.altbingo.AltBingo;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
@@ -35,13 +35,13 @@ import java.util.UUID;
 
 public final class ExplorerAdvancementHandler {
     private static final ResourceLocation TOMB_RAIDER =
-            new ResourceLocation(AltBingo.MOD_ID, "tomb_raider");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "tomb_raider");
     private static final ResourceLocation SECOND_ARRIVAL =
-            new ResourceLocation(AltBingo.MOD_ID, "second_arrival");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "second_arrival");
     private static final ResourceLocation SPONGE_IN_NETHER =
-            new ResourceLocation(AltBingo.MOD_ID, "sponge_in_nether");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "sponge_in_nether");
     private static final ResourceLocation LATE_SETTLERS =
-            new ResourceLocation(AltBingo.MOD_ID, "late_settlers");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "late_settlers");
 
     private static final String TAG_DUNGEON_TYPES = "altbingo_explorer_dungeon_types";
     private static final String TAG_END_PORTALS = "altbingo_explorer_end_portals";
@@ -149,7 +149,11 @@ public final class ExplorerAdvancementHandler {
         ListTag visited = playerData.getList(TAG_DUNGEON_TYPES, Tag.TAG_STRING);
 
         for (ResourceKey<Structure> structureKey : DUNGEON_STRUCTURES) {
-            StructureStart start = level.structureManager().getStructureWithPieceAt(position, structureKey);
+            Structure structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(structureKey);
+            if (structure == null) {
+                continue;
+            }
+            StructureStart start = level.structureManager().getStructureWithPieceAt(position, structure);
             if (start.isValid()) {
                 String structureId = structureKey.location().toString();
                 if (!contains(visited, structureId)) {
@@ -226,7 +230,7 @@ public final class ExplorerAdvancementHandler {
     }
 
     private static ResourceKey<Structure> structure(String path) {
-        return ResourceKey.create(Registries.STRUCTURE, new ResourceLocation("minecraft", path));
+        return ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("minecraft", path));
     }
 
     private static boolean contains(ListTag values, String expected) {
@@ -239,7 +243,7 @@ public final class ExplorerAdvancementHandler {
     }
 
     private static void award(ServerPlayer player, ResourceLocation advancementId, String criterion) {
-        Advancement advancement = player.getServer().getAdvancements().getAdvancement(advancementId);
+        AdvancementHolder advancement = player.getServer().getAdvancements().get(advancementId);
         if (advancement == null) {
             AltBingo.LOGGER.error("[AltBingo] advancement {} is missing", advancementId);
             return;

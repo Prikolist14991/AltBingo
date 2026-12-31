@@ -32,6 +32,7 @@ public final class BingoEventHandlers {
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayer player = handler.player;
+            ContainerItemAcquisitionHandler.onPlayerLogin(player);
             WorldLoadHandler.onPlayerLogin(player);
             ExplorerAdvancementHandler.onPlayerLogin(player);
         });
@@ -52,14 +53,20 @@ public final class BingoEventHandlers {
         });
         ServerTickEvents.END_WORLD_TICK.register(world -> {
             for (ServerPlayer player : world.players()) {
+                ContainerItemAcquisitionHandler.onPlayerTick(player);
                 TechAdvancementHandler.onPlayerTick(player);
                 ExplorerAdvancementHandler.onPlayerTick(player);
                 ThemeAdvancementHandler.onPlayerTick(player);
             }
         });
-        ServerTickEvents.END_SERVER_TICK.register(server -> WardenProjectileDistractionAdvancementHandler.onServerTick());
-        ServerLifecycleEvents.SERVER_STOPPED.register(server ->
-                WardenProjectileDistractionAdvancementHandler.onServerStopped());
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            WardenProjectileDistractionAdvancementHandler.onServerTick();
+            WaterPotionExtinguishAdvancementHandler.onServerTick(server);
+        });
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            WardenProjectileDistractionAdvancementHandler.onServerStopped();
+            WaterPotionExtinguishAdvancementHandler.onServerStopped();
+        });
         EntitySleepEvents.START_SLEEPING.register((entity, position) -> {
             if (entity instanceof ServerPlayer player) {
                 ThemeAdvancementHandler.onPlayerSleepInBed(player, position);

@@ -1,7 +1,7 @@
 package com.zou.altbingo.events;
 
 import com.zou.altbingo.AltBingo;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,7 +25,7 @@ import java.util.UUID;
 
 public final class WardenProjectileDistractionAdvancementHandler {
     private static final ResourceLocation ADVANCEMENT_ID =
-            new ResourceLocation(AltBingo.MOD_ID, "hide_and_seek");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "hide_and_seek");
     private static final String CRITERION = "distract_warden_with_projectile";
     private static final long MAX_VIBRATION_TRAVEL_TICKS = 18L;
     private static final double WARDEN_LISTENER_RADIUS = 18.0;
@@ -159,7 +159,7 @@ public final class WardenProjectileDistractionAdvancementHandler {
     }
 
     private static void award(ServerPlayer player) {
-        Advancement advancement = player.getServer().getAdvancements().getAdvancement(ADVANCEMENT_ID);
+        AdvancementHolder advancement = player.getServer().getAdvancements().get(ADVANCEMENT_ID);
         if (advancement == null) {
             AltBingo.LOGGER.error("[AltBingo] advancement {} is missing", ADVANCEMENT_ID);
             return;

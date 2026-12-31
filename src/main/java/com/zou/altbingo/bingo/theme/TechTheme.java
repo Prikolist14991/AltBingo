@@ -7,69 +7,69 @@ import java.util.List;
 
 public class TechTheme extends BingoTheme {
     private static final List<ResourceLocation> MOB_POOL = List.of(
-            new ResourceLocation("minecraft", "blaze"),
-            new ResourceLocation("minecraft", "magma_cube"),
-            new ResourceLocation("minecraft", "ghast"),
-            new ResourceLocation("minecraft", "wither_skeleton"),
-            new ResourceLocation("minecraft", "enderman"),
-            new ResourceLocation("minecraft", "creeper"),
-            new ResourceLocation("minecraft", "silverfish"),
-            new ResourceLocation("minecraft", "witch"),
-            new ResourceLocation("minecraft", "husk"),
-            new ResourceLocation("minecraft", "stray"),
-            new ResourceLocation("minecraft", "piglin"),
-            new ResourceLocation("minecraft", "hoglin"),
-            new ResourceLocation("minecraft", "zombified_piglin"),
-            new ResourceLocation("minecraft", "shulker"),
-            new ResourceLocation("minecraft", "zombie"),
-            new ResourceLocation("minecraft", "skeleton"),
-            new ResourceLocation("minecraft", "spider"),
-            new ResourceLocation("minecraft", "cave_spider"),
-            new ResourceLocation("minecraft", "pillager"),
-            new ResourceLocation("minecraft", "vindicator"),
-            new ResourceLocation("minecraft", "allay"),
-            new ResourceLocation("minecraft", "evoker"),
-            new ResourceLocation("minecraft", "ravager"),
-            new ResourceLocation("minecraft", "iron_golem"),
-            new ResourceLocation("minecraft", "snow_golem"),
-            new ResourceLocation("minecraft", "guardian"),
-            new ResourceLocation("minecraft", "elder_guardian"),
-            new ResourceLocation("minecraft", "drowned"),
-            new ResourceLocation("minecraft", "piglin_brute"),
-            new ResourceLocation("minecraft", "vex")
+            ResourceLocation.fromNamespaceAndPath("minecraft", "blaze"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "magma_cube"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "ghast"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "wither_skeleton"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "enderman"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "creeper"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "silverfish"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "witch"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "husk"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "stray"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "piglin"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "hoglin"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "zombified_piglin"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "shulker"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "zombie"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "skeleton"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "spider"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "cave_spider"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "pillager"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "vindicator"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "allay"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "evoker"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "ravager"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "iron_golem"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "snow_golem"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "guardian"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "elder_guardian"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "drowned"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "piglin_brute"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "vex")
     );
 
     private static final List<ResourceLocation> ITEM_POOL = List.of(
-            new ResourceLocation("minecraft", "iron_ingot"),
-            new ResourceLocation("minecraft", "gold_ingot"),
-            new ResourceLocation("minecraft", "diamond"),
-            new ResourceLocation("minecraft", "redstone"),
-            new ResourceLocation("minecraft", "piston"),
-            new ResourceLocation("minecraft", "hopper"),
-            new ResourceLocation("minecraft", "dispenser"),
-            new ResourceLocation("minecraft", "observer"), //nether
-            new ResourceLocation("minecraft", "comparator"), //nether
-            new ResourceLocation("minecraft", "repeater"),
-            new ResourceLocation("minecraft", "blaze_rod"), //nether
-            new ResourceLocation("minecraft", "ender_eye"), //nether
-            new ResourceLocation("minecraft", "lodestone"), //nether
-            new ResourceLocation("minecraft", "smithing_table"),
-            new ResourceLocation("minecraft", "enchanting_table"),
-            new ResourceLocation("minecraft", "anvil"),
-            new ResourceLocation("minecraft", "cauldron"), 
-            new ResourceLocation("minecraft", "furnace"),
-            new ResourceLocation("minecraft", "blast_furnace"),
-            new ResourceLocation("minecraft", "rail"),
-            new ResourceLocation("minecraft", "copper_ingot"),
-            new ResourceLocation("minecraft", "lightning_rod"),
-            new ResourceLocation("minecraft", "redstone_torch"),
-            new ResourceLocation("minecraft", "redstone_lamp"), //nether
-            new ResourceLocation("minecraft", "note_block"),
-            new ResourceLocation("minecraft", "dropper"),
-            new ResourceLocation("minecraft", "sticky_piston"), //nether
-            new ResourceLocation("minecraft", "target"),
-            new ResourceLocation("minecraft", "minecart"),
-            new ResourceLocation("minecraft", "powered_rail")
+            ResourceLocation.fromNamespaceAndPath("minecraft", "iron_ingot"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "gold_ingot"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "diamond"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "redstone"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "piston"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "hopper"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "dispenser"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "observer"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "comparator"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "repeater"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "blaze_rod"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "ender_eye"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "lodestone"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "smithing_table"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "enchanting_table"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "anvil"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "cauldron"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "furnace"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "blast_furnace"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "rail"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "copper_ingot"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "lightning_rod"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "redstone_torch"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "redstone_lamp"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "note_block"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "dropper"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "sticky_piston"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "target"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "minecart"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "powered_rail")
     );
 
     private static final List<ResourceLocation> ADVANCEMENT_POOL = List.of(

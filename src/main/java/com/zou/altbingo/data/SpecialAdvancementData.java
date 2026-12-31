@@ -1,6 +1,7 @@
 package com.zou.altbingo.data;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -10,6 +11,8 @@ public final class SpecialAdvancementData extends SavedData {
     private static final String TAG_DRAGON_KILLED = "dragonKilledInEnd";
     private static final String TAG_DRAGON_RESPAWNED = "dragonRespawnedInEnd";
     private static final String TAG_WITHER_IN_END = "witherSummonedInEnd";
+    private static final Factory<SpecialAdvancementData> FACTORY =
+            new Factory<>(SpecialAdvancementData::new, SpecialAdvancementData::load, null);
 
     private boolean dragonKilledInEnd;
     private boolean dragonRespawnedInEnd;
@@ -20,10 +23,7 @@ public final class SpecialAdvancementData extends SavedData {
 
     public static SpecialAdvancementData get(MinecraftServer server) {
         ServerLevel overworld = server.overworld();
-        return overworld.getDataStorage().computeIfAbsent(
-                SpecialAdvancementData::load,
-                SpecialAdvancementData::new,
-                DATA_NAME);
+        return overworld.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
     }
 
     public boolean markDragonKilledInEnd() {
@@ -62,14 +62,14 @@ public final class SpecialAdvancementData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag) {
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
         tag.putBoolean(TAG_DRAGON_KILLED, this.dragonKilledInEnd);
         tag.putBoolean(TAG_DRAGON_RESPAWNED, this.dragonRespawnedInEnd);
         tag.putBoolean(TAG_WITHER_IN_END, this.witherSummonedInEnd);
         return tag;
     }
 
-    public static SpecialAdvancementData load(CompoundTag tag) {
+    public static SpecialAdvancementData load(CompoundTag tag, HolderLookup.Provider provider) {
         SpecialAdvancementData data = new SpecialAdvancementData();
         data.dragonKilledInEnd = tag.getBoolean(TAG_DRAGON_KILLED);
         data.dragonRespawnedInEnd = tag.getBoolean(TAG_DRAGON_RESPAWNED);

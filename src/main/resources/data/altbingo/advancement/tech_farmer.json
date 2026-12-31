@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_tech_9",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_block"
+    },
+    "title": {
+      "translate": "advancements.altbingo.tech_farmer.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.tech_farmer.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain_five_stacks_of_iron": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

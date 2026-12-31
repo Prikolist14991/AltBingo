@@ -3,7 +3,7 @@ package com.zou.altbingo.events;
 import com.zou.altbingo.data.PersistentEntityData;
 
 import com.zou.altbingo.AltBingo;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -17,7 +17,7 @@ public final class DogLegion {
     private static final String TAG_TAMED_WOLVES = "altbingo_tamed_wolves";
     private static final int REQUIRED_WOLVES = 50;
     private static final ResourceLocation ADVANCEMENT_ID =
-            new ResourceLocation("altbingo", "dogs_legion");
+            ResourceLocation.fromNamespaceAndPath("altbingo", "dogs_legion");
     private static final String CRITERION = "tame_50_wolves";
 
     private DogLegion() {
@@ -43,7 +43,7 @@ public final class DogLegion {
             return;
         }
 
-        Advancement advancement = player.getServer().getAdvancements().getAdvancement(ADVANCEMENT_ID);
+        AdvancementHolder advancement = player.getServer().getAdvancements().get(ADVANCEMENT_ID);
         if (advancement == null) {
             AltBingo.LOGGER.error("[AltBingo] advancement {} is missing", ADVANCEMENT_ID);
             return;

@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_tech_9",
+  "display": {
+    "icon": {
+      "id": "minecraft:tnt"
+    },
+    "title": {
+      "translate": "advancements.altbingo.explosive_revenge.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.explosive_revenge.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kill_warden_with_tnt": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

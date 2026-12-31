@@ -9,6 +9,7 @@ import com.zou.altbingo.data.BingoSavedData;
 import com.zou.altbingo.rewards.RewardConfig;
 import com.zou.altbingo.worldgen.BingoWorldConfig;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -67,6 +68,15 @@ public final class BingoGameService {
         BingoSavedData data = BingoSavedData.get(player);
         if (data.isInitialized()) {
             try {
+                if (data.resumeBoardWithFirstTheme(player.serverLevel())) {
+                    data.saveNow(player);
+                }
+            } catch (IllegalStateException e) {
+                AltBingo.LOGGER.error("[AltBingo] could not restore the selected bingo theme for player {}",
+                        player.getGameProfile().getName(), e);
+                player.displayClientMessage(Component.translatable("bingo.error.theme_restore"), false);
+            }
+            try {
                 if (data.repairDuplicateCards(player.serverLevel())) {
                     AltBingo.LOGGER.info("[AltBingo] repaired duplicate tasks for player {}",
                             player.getGameProfile().getName());
@@ -105,7 +115,7 @@ public final class BingoGameService {
         }
 
         if (board.isFullyComplete()) {
-            data.finishBoard();
+            data.finishBoard(player.serverLevel());
             player.displayClientMessage(Component.translatable("bingo.msg.bingo_complete"), false);
             if (data.config().bingoCount() == 1) {
                 player.displayClientMessage(Component.translatable("bingo.msg.dimension.end_unlocked"), false);
@@ -118,11 +128,11 @@ public final class BingoGameService {
                 player.displayClientMessage(Component.translatable("bingo.msg.game_complete"), false);
                 if (data.config().bingoCount() == BingoWorldConfig.MAX_COUNT) {
                     ItemStack victoryPaper = new ItemStack(Items.PAPER);
-                    victoryPaper.setHoverName(Component.translatable("bingo.reward.victory_paper"));
+                    victoryPaper.set(DataComponents.CUSTOM_NAME, Component.translatable("bingo.reward.victory_paper"));
                     giveReward(player, victoryPaper);
                 }
             } else {
-                player.displayClientMessage(Component.translatable("bingo.msg.theme_hint"), false);
+                player.displayClientMessage(Component.translatable("bingo.msg.next_board_same_theme"), false);
             }
         }
 

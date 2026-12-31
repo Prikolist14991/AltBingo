@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_tech_9",
+  "display": {
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancements.altbingo.fast_arrows.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.fast_arrows.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kill_respawned_dragon_quickly": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

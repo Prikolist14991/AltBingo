@@ -3,6 +3,7 @@ package com.zou.altbingo.mixin;
 import com.zou.altbingo.events.ReflectedArrowAdvancementHandler;
 import com.zou.altbingo.events.SpecialAdvancementHandler;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -15,12 +16,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
     @Inject(method = "dropAllDeathLoot", at = @At("HEAD"))
-    private void altbingo$beginLoot(DamageSource source, CallbackInfo ci) {
+    private void altbingo$beginLoot(ServerLevel level, DamageSource source, CallbackInfo ci) {
         SpecialAdvancementHandler.beginLoot((LivingEntity) (Object) this, source);
     }
 
     @Inject(method = "dropAllDeathLoot", at = @At("RETURN"))
-    private void altbingo$endLoot(DamageSource source, CallbackInfo ci) {
+    private void altbingo$endLoot(ServerLevel level, DamageSource source, CallbackInfo ci) {
         SpecialAdvancementHandler.endLoot();
     }
 

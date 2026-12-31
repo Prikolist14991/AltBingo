@@ -21,8 +21,13 @@ public final class BingoBoardScreen extends Screen {
     }
 
     @Override
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.renderMenuBackground(graphics);
+    }
+
+    @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics);
+        this.renderBackground(graphics, mouseX, mouseY, partialTick);
         BingoBoard board = ClientBingoState.board();
         if (board == null) {
             graphics.drawCenteredString(this.font, Component.translatable("bingo.gui.awaiting"),
@@ -53,7 +58,7 @@ public final class BingoBoardScreen extends Screen {
             BingoCard card = board.cards().get(index);
             int x = left + index % size * (cellSize + CARD_GAP);
             int y = top + index / size * (cellSize + CARD_GAP);
-            int color = card.isCompleted() ? 0xB0207040 : 0xB0202020;
+            int color = card.isCompleted() ? 0xFF205030 : 0xFF202020;
             graphics.fill(x, y, x + cellSize, y + cellSize, color);
             graphics.renderOutline(x, y, cellSize, cellSize, card.isCompleted() ? 0xFF55DD77 : 0xFFAAAAAA);
             Component label = card.isCompleted()

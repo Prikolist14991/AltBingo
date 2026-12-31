@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_tech_9",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "title": {
+      "translate": "advancements.altbingo.poehali.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.poehali.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "travel_far_with_ender_pearl": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

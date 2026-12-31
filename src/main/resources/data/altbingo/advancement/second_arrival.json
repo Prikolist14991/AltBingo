@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_explorer_4",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_portal_frame"
+    },
+    "title": {
+      "translate": "advancements.altbingo.second_arrival.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.second_arrival.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "enter_second_end_portal": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

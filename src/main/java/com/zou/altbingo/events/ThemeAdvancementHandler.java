@@ -5,7 +5,7 @@ import com.zou.altbingo.data.PersistentEntityData;
 import com.zou.altbingo.AltBingo;
 import com.zou.altbingo.bingo.BingoCardType;
 import com.zou.altbingo.data.BingoSavedData;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.nbt.CompoundTag;
@@ -29,11 +29,11 @@ import java.util.UUID;
 
 public final class ThemeAdvancementHandler {
     private static final ResourceLocation COLLECTOR_ACHIEVEMENT =
-            new ResourceLocation(AltBingo.MOD_ID, "collector_showcase");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "collector_showcase");
     private static final ResourceLocation TECH_ACHIEVEMENT =
-            new ResourceLocation(AltBingo.MOD_ID, "catapult");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "catapult");
     private static final ResourceLocation EXPLORER_ACHIEVEMENT =
-            new ResourceLocation(AltBingo.MOD_ID, "long_journey");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "long_journey");
 
     private static final String COLLECTOR_CRITERION = "place_three_bingo_items";
     private static final String TECH_CRITERION = "travel_from_bottom_to_top";
@@ -175,7 +175,7 @@ public final class ThemeAdvancementHandler {
         }
 
         long gameTime = player.serverLevel().getGameTime();
-        long lowestY = player.serverLevel().getMinBuildHeight() + 1L;
+        long lowestY = -60L;
         long highestY = player.serverLevel().getMaxBuildHeight() - 1L;
         UUID playerId = player.getUUID();
 
@@ -211,7 +211,7 @@ public final class ThemeAdvancementHandler {
     }
 
     private static void award(ServerPlayer player, ResourceLocation advancementId, String criterion) {
-        Advancement advancement = player.getServer().getAdvancements().getAdvancement(advancementId);
+        AdvancementHolder advancement = player.getServer().getAdvancements().get(advancementId);
         if (advancement == null) {
             AltBingo.LOGGER.error("[AltBingo] advancement {} is missing", advancementId);
             return;

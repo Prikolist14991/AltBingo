@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:pumpkinteam",
+  "display": {
+    "icon": {
+      "id": "minecraft:item_frame"
+    },
+    "title": {
+      "translate": "advancements.altbingo.line_collector.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.line_collector.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "world_loaded": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

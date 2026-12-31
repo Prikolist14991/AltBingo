@@ -1,9 +1,7 @@
 package com.zou.altbingo.mixin;
 
-import com.zou.altbingo.events.CollectorAdvancementHandler;
 import com.zou.altbingo.events.ItemPickupHandler;
 import com.zou.altbingo.events.SpecialAdvancementHandler;
-import com.zou.altbingo.events.TechAdvancementHandler;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -37,8 +35,6 @@ public abstract class ItemEntityMixin {
         }
         before.setCount(pickedUpCount);
         ItemPickupHandler.onItemAcquired(serverPlayer, before);
-        TechAdvancementHandler.onItemAcquired(serverPlayer, before);
-        CollectorAdvancementHandler.onItemAcquired(serverPlayer, before);
         SpecialAdvancementHandler.onItemPickup(serverPlayer, itemEntity, before);
     }
 }

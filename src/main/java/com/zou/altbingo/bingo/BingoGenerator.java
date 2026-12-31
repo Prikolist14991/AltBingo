@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiPredicate;
 
 public final class BingoGenerator {
@@ -20,21 +21,27 @@ public final class BingoGenerator {
 
     public static BingoBoard generate(BingoTheme theme, int size, RandomSource random,
                                       BiPredicate<BingoCardType, ResourceLocation> isValidTarget) {
-        int total = size * size;
-        int base = total / 3;
-        int remainder = total % 3;
+        return generate(theme, size, random, isValidTarget, Map.of());
+    }
 
-        List<BingoCard> cards = new ArrayList<>(total);
+    public static BingoBoard generate(BingoTheme theme, int size, RandomSource random,
+                                      BiPredicate<BingoCardType, ResourceLocation> isValidTarget,
+                                      Map<BingoCardType, Set<ResourceLocation>> excludedTargets) {
+        int total = size * size;
+        int base = total / BingoCardType.values().length;
+        int remainder = total % BingoCardType.values().length;
         Map<BingoCardType, Integer> extraCardsByType = new EnumMap<>(BingoCardType.class);
         for (int i = 0; i < remainder; i++) {
             BingoCardType type = BingoCardType.values()[random.nextInt(BingoCardType.values().length)];
             extraCardsByType.merge(type, 1, Integer::sum);
         }
 
+        List<BingoCard> cards = new ArrayList<>(total);
         for (BingoCardType type : BingoCardType.values()) {
-            int extraCount = extraCardsByType.getOrDefault(type, 0);
-            List<ResourceLocation> targets = theme.pickTargets(type, base + extraCount, random,
-                    target -> isValidTarget.test(type, target));
+            int count = base + extraCardsByType.getOrDefault(type, 0);
+            List<ResourceLocation> targets = theme.pickTargets(type, count, random,
+                    target -> isValidTarget.test(type, target),
+                    excludedTargets.getOrDefault(type, Set.of()));
             for (ResourceLocation target : targets) {
                 cards.add(new BingoCard(type, target, false, false));
             }

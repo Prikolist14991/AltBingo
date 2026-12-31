@@ -1,0 +1,22 @@
+{
+  "parent": "altbingo:line_collector_5",
+  "display": {
+    "icon": {
+      "id": "minecraft:coast_armor_trim_smithing_template"
+    },
+    "title": {
+      "translate": "advancements.altbingo.nice_trim.title"
+    },
+    "description": {
+      "translate": "advancements.altbingo.nice_trim.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "apply_five_trim_templates": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

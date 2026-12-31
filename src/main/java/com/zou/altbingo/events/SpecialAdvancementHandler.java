@@ -4,7 +4,7 @@ import com.zou.altbingo.data.PersistentEntityData;
 
 import com.zou.altbingo.AltBingo;
 import com.zou.altbingo.data.SpecialAdvancementData;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -63,7 +63,7 @@ public final class SpecialAdvancementHandler {
 
     public static void onItemEntitySpawn(ItemEntity item) {
         LivingEntity source = CURRENT_LOOT_ENTITY.get();
-        if (source instanceof Creeper && item.getItem().is(ItemTags.MUSIC_DISCS)) {
+        if (source instanceof Creeper && item.getItem().is(ItemTags.CREEPER_DROP_MUSIC_DISCS)) {
             PersistentEntityData.get(item).putBoolean(DISC_DROP_TAG, true);
         }
     }
@@ -98,7 +98,7 @@ public final class SpecialAdvancementHandler {
         }
 
         for (ItemEntity drop : drops) {
-            if (drop.getItem().is(ItemTags.MUSIC_DISCS)) {
+            if (drop.getItem().is(ItemTags.CREEPER_DROP_MUSIC_DISCS)) {
                 PersistentEntityData.get(drop).putBoolean(DISC_DROP_TAG, true);
             }
         }
@@ -106,7 +106,7 @@ public final class SpecialAdvancementHandler {
 
     public static void onItemPickup(ServerPlayer player, ItemEntity item, ItemStack stack) {
         if (PersistentEntityData.get(item).getBoolean(DISC_DROP_TAG)
-                && stack.is(ItemTags.MUSIC_DISCS)) {
+                && stack.is(ItemTags.CREEPER_DROP_MUSIC_DISCS)) {
             PersistentEntityData.get(item).remove(DISC_DROP_TAG);
             award(player, MELOMAN, MELOMAN_CRITERION);
         }
@@ -200,8 +200,8 @@ public final class SpecialAdvancementHandler {
     }
 
     private static void award(ServerPlayer player, String advancementId, String criterion) {
-        ResourceLocation id = new ResourceLocation(advancementId);
-        Advancement advancement = player.getServer().getAdvancements().getAdvancement(id);
+        ResourceLocation id = ResourceLocation.parse(advancementId);
+        AdvancementHolder advancement = player.getServer().getAdvancements().get(id);
         if (advancement == null) {
             AltBingo.LOGGER.error("[AltBingo] advancement {} is missing", id);
             return;

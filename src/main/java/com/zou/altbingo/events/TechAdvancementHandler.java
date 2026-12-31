@@ -1,10 +1,8 @@
 package com.zou.altbingo.events;
 
-import com.zou.altbingo.data.PersistentEntityData;
-
 import com.zou.altbingo.AltBingo;
 import com.zou.altbingo.data.SpecialAdvancementData;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -28,26 +26,24 @@ import java.util.UUID;
 
 public final class TechAdvancementHandler {
     private static final ResourceLocation EXPLOSIVE_REVENGE =
-            new ResourceLocation(AltBingo.MOD_ID, "explosive_revenge");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "explosive_revenge");
     private static final String EXPLOSIVE_REVENGE_CRITERION = "kill_warden_with_tnt";
 
     private static final ResourceLocation TECH_FARMER =
-            new ResourceLocation(AltBingo.MOD_ID, "tech_farmer");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "tech_farmer");
     private static final String TECH_FARMER_CRITERION = "obtain_five_stacks_of_iron";
 
     private static final ResourceLocation FAST_ARROWS =
-            new ResourceLocation(AltBingo.MOD_ID, "fast_arrows");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "fast_arrows");
     private static final String FAST_ARROWS_CRITERION = "kill_respawned_dragon_quickly";
 
     private static final ResourceLocation NOTHING_THERE =
-            new ResourceLocation(AltBingo.MOD_ID, "nothing_there");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "nothing_there");
     private static final String NOTHING_THERE_CRITERION = "reach_y_minus_84";
 
     private static final ResourceLocation POEHALI =
-            new ResourceLocation(AltBingo.MOD_ID, "poehali");
+            ResourceLocation.fromNamespaceAndPath(AltBingo.MOD_ID, "poehali");
     private static final String POEHALI_CRITERION = "travel_far_with_ender_pearl";
-
-    private static final String TAG_IRON_COUNTER = "altbingo_tech_iron";
 
     private static final int IRON_REQUIRED = 5 * 64;
     private static final long DRAGON_WINDOW_TICKS = 20L * 20L;
@@ -125,18 +121,17 @@ public final class TechAdvancementHandler {
         }
     }
 
-    public static void onItemAcquired(ServerPlayer player, net.minecraft.world.item.ItemStack stack) {
-        countIron(player, stack);
-    }
-
-    private static void countIron(ServerPlayer player, net.minecraft.world.item.ItemStack stack) {
-        if (stack.isEmpty() || !stack.is(Items.IRON_INGOT)) {
-            return;
-        }
-        int total = PersistentEntityData.get(player).getInt(TAG_IRON_COUNTER) + stack.getCount();
-        PersistentEntityData.get(player).putInt(TAG_IRON_COUNTER, total);
-        if (total >= IRON_REQUIRED) {
-            award(player, TECH_FARMER, TECH_FARMER_CRITERION);
+    public static void checkTechFarmerInventory(ServerPlayer player) {
+        int ironIngots = 0;
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            net.minecraft.world.item.ItemStack stack = player.getInventory().getItem(slot);
+            if (stack.is(Items.IRON_INGOT)) {
+                ironIngots += stack.getCount();
+                if (ironIngots >= IRON_REQUIRED) {
+                    award(player, TECH_FARMER, TECH_FARMER_CRITERION);
+                    return;
+                }
+            }
         }
     }
 
@@ -194,7 +189,7 @@ public final class TechAdvancementHandler {
     }
 
     private static void award(ServerPlayer player, ResourceLocation advancementId, String criterion) {
-        Advancement advancement = player.getServer().getAdvancements().getAdvancement(advancementId);
+        AdvancementHolder advancement = player.getServer().getAdvancements().get(advancementId);
         if (advancement == null) {
             AltBingo.LOGGER.error("[AltBingo] advancement {} is missing", advancementId);
             return;

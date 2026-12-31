@@ -1,7 +1,7 @@
 package com.zou.altbingo.mixin;
 
 import com.zou.altbingo.events.AdvancementHandler;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +16,7 @@ public abstract class PlayerAdvancementsMixin {
     private ServerPlayer player;
 
     @Inject(method = "award", at = @At("RETURN"))
-    private void altbingo$onAdvancementEarn(Advancement advancement, String criterion,
+    private void altbingo$onAdvancementEarn(AdvancementHolder advancement, String criterion,
                                              CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue()) {
             AdvancementHandler.onAdvancementEarn(player, advancement);

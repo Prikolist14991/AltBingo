@@ -6,69 +6,69 @@ import java.util.List;
 
 public class CollectorTheme extends BingoTheme {
     private static final List<ResourceLocation> MOB_POOL = List.of(
-            new ResourceLocation("minecraft", "allay"),
-            new ResourceLocation("minecraft", "cow"),
-            new ResourceLocation("minecraft", "chicken"),
-            new ResourceLocation("minecraft", "horse"),
-            new ResourceLocation("minecraft", "panda"),
-            new ResourceLocation("minecraft", "fox"),
-            new ResourceLocation("minecraft", "ocelot"),
-            new ResourceLocation("minecraft", "parrot"),
-            new ResourceLocation("minecraft", "turtle"),
-            new ResourceLocation("minecraft", "axolotl"),
-            new ResourceLocation("minecraft", "pig"),
-            new ResourceLocation("minecraft", "glow_squid"),
-            new ResourceLocation("minecraft", "goat"),
-            new ResourceLocation("minecraft", "camel"),
-            new ResourceLocation("minecraft", "vindicator"),
-            new ResourceLocation("minecraft", "evoker"),
-            new ResourceLocation("minecraft", "sniffer"),
-            new ResourceLocation("minecraft", "armadillo"),
-            new ResourceLocation("minecraft", "frog"),
-            new ResourceLocation("minecraft", "iron_golem"),
-            new ResourceLocation("minecraft", "rabbit"),
-            new ResourceLocation("minecraft", "cat"), 
-            new ResourceLocation("minecraft", "donkey"),
-            new ResourceLocation("minecraft", "wolf"), 
-            new ResourceLocation("minecraft", "tropical_fish"), 
-            new ResourceLocation("minecraft", "strider"), //nether
-            new ResourceLocation("minecraft", "ghast"), //nether
-            new ResourceLocation("minecraft", "tadpole"),
-            new ResourceLocation("minecraft", "mooshroom"),
-            new ResourceLocation("minecraft", "endermite"), //end
-            new ResourceLocation("minecraft", "shulker") //end
+            ResourceLocation.fromNamespaceAndPath("minecraft", "allay"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "cow"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "chicken"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "horse"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "panda"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "fox"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "ocelot"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "parrot"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "turtle"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "axolotl"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "pig"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "glow_squid"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "goat"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "camel"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "vindicator"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "evoker"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "sniffer"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "armadillo"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "frog"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "iron_golem"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "rabbit"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "cat"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "donkey"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "wolf"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "tropical_fish"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "strider"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "ghast"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "tadpole"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "mooshroom"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "endermite"), //end
+            ResourceLocation.fromNamespaceAndPath("minecraft", "shulker") //end
     );
 
     private static final List<ResourceLocation> ITEM_POOL = List.of(
-            new ResourceLocation("minecraft", "music_disc_13"), 
-            new ResourceLocation("minecraft", "music_disc_cat"),
-            new ResourceLocation("minecraft", "name_tag"),
-            new ResourceLocation("minecraft", "saddle"),
-            new ResourceLocation("minecraft", "lead"),
-            new ResourceLocation("minecraft", "bone"),
-            new ResourceLocation("minecraft", "feather"),
-            new ResourceLocation("minecraft", "leather"),
-            new ResourceLocation("minecraft", "pink_wool"),
-            new ResourceLocation("minecraft", "amethyst_shard"),
-            new ResourceLocation("minecraft", "echo_shard"),
-            new ResourceLocation("minecraft", "heart_of_the_sea"),
-            new ResourceLocation("minecraft", "nautilus_shell"),
-            new ResourceLocation("minecraft", "turtle_scute"),
-            new ResourceLocation("minecraft", "dragon_breath"),
-            new ResourceLocation("minecraft", "shulker_shell"),
-            new ResourceLocation("minecraft", "totem_of_undying"),
-            new ResourceLocation("minecraft", "writable_book"),
-            new ResourceLocation("minecraft", "turtle_helmet"),
-            new ResourceLocation("minecraft", "goat_horn"),
-            new ResourceLocation("minecraft", "pumpkin_pie"),
-            new ResourceLocation("minecraft", "golden_horse_armor"),
-            new ResourceLocation("minecraft", "experience_bottle"), //nether
-            new ResourceLocation("minecraft", "magma_cream"), //nether
-            new ResourceLocation("minecraft", "music_disc_pigstep"), //nether
-            new ResourceLocation("minecraft", "nether_star"), //nether
-            new ResourceLocation("minecraft", "elytra"), //end
-            new ResourceLocation("minecraft", "dragon_egg"), //end
-            new ResourceLocation("minecraft", "enchanted_book")
+            ResourceLocation.fromNamespaceAndPath("minecraft", "music_disc_13"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "music_disc_cat"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "name_tag"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "saddle"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "lead"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "bone"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "feather"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "leather"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "pink_wool"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "amethyst_shard"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "echo_shard"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "heart_of_the_sea"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "nautilus_shell"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "turtle_scute"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "dragon_breath"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "shulker_shell"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "totem_of_undying"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "writable_book"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "turtle_helmet"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "goat_horn"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "pumpkin_pie"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "golden_horse_armor"),
+            ResourceLocation.fromNamespaceAndPath("minecraft", "experience_bottle"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "magma_cream"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "music_disc_pigstep"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "nether_star"), //nether
+            ResourceLocation.fromNamespaceAndPath("minecraft", "elytra"), //end
+            ResourceLocation.fromNamespaceAndPath("minecraft", "dragon_egg"), //end
+            ResourceLocation.fromNamespaceAndPath("minecraft", "enchanted_book")
     );
 
     private static final List<ResourceLocation> ADVANCEMENT_POOL = List.of(
@@ -86,7 +86,7 @@ public class CollectorTheme extends BingoTheme {
             ResourceLocation.tryParse("adventure/sleep_in_bed"),
             ResourceLocation.tryParse("altbingo:collector_showcase"),
             ResourceLocation.tryParse("altbingo:aquarium"),
-            ResourceLocation.tryParse("altbingo:meloman"),
+            //ResourceLocation.tryParse("altbingo:meloman"),
             ResourceLocation.tryParse("altbingo:flowers_everywhere"), 
             ResourceLocation.tryParse("altbingo:i_love_honey"),
             ResourceLocation.tryParse("altbingo:aquarium"),

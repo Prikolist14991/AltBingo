@@ -1,0 +1,48 @@
+<div style="text-align: center;">
+<p>
+  <img src="https://cdn.modrinth.com/data/cached_images/3859bc9a683d4ab374efb9222a1c2e2cf890cc49.png" alt="altbingo" width="33%">
+</p> </div>
+<p align="center" style="text-align: center;">
+  <img src="https://cdn.modrinth.com/data/cached_images/b9551d2d26621a596a7f53a17617a4c7e0c62046.png" alt="line" width="100%">
+</p>
+<img src="https://cdn.modrinth.com/data/cached_images/f5f4d1c59d6cee5710e67215cc958ee3cdef0f35.png" alt="line" width="25%">
+<br> <br>
+
+The game is over *very quickly*— sometimes it’s even boring, isn’t it? This mod imposes restrictions on the progression of dimension by adding quests in **bingo** format, ranging from 3x3 to 5x5.
+<br> <br>
+Complete unique achievements, kill mobs, and obtain items in **bingo** themes. Each theme is a set of specific tasks that the player must complete to complete the **bingo**. And yes, the player receives rewards for completing tasks or bingo-lines!
+<br> <br>
+
+<p align="center" style="text-align: center;">
+  <img src="https://cdn.modrinth.com/data/cached_images/b9551d2d26621a596a7f53a17617a4c7e0c62046.png" alt="line" width="100%">
+</p>
+<img src="https://cdn.modrinth.com/data/cached_images/95dcb1d4c4bac2b8576133712fd240f750df8e7c.png" alt="line" width="38%">
+<br> <br>
+
+### World-setting Bingo
+Allows you to set the initial bingo settings — the field size and the number of bingos (from 1 to 3).
+
+If 1 card selected, access to The End close while first card do not complete ; If 2+ card's selected, the first card grants access to the Nether, and the second to The End.
+
+### Bingo Themes
+On your first enter to the world, you can choose a bingo theme.
+Currently, there are the following topics: Battler, Randomizer, Explorer, Tech
+
+### Rewards
+You receive small rewards for completing a task (resources), large rewards for completing lines (rare items), and key rewards for completing a card (the ability to enter the Nether, The End).
+
+Unique reward for 3 cards for closing the third card. Isnt "The bingo guy award"
+
+<p align="center" style="text-align: center;">
+  <img src="https://cdn.modrinth.com/data/cached_images/b9551d2d26621a596a7f53a17617a4c7e0c62046.png" alt="line" width="100%">
+</p>
+<img src="https://cdn.modrinth.com/data/cached_images/6026c4be44fa528d58b94c4686345fb2b79dd3d3.png" alt="line" width="45%">
+<br> <br>
+
+**For now** 1.20.x
+Fabric and Forge
+
+<p align="center" style="text-align: center;">
+  <img src="https://cdn.modrinth.com/data/cached_images/b9551d2d26621a596a7f53a17617a4c7e0c62046.png" alt="line" width="100%">
+  <img src="https://cdn.modrinth.com/data/cached_images/68cb2065a9b0b5f5a2b469cbe685845b322ccfaf.png" alt="line" width="100%">
+</p>
